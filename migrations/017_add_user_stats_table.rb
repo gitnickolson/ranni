@@ -7,10 +7,11 @@ Sequel.migration do
       String :server_id, null: false
       String :user_id, null: false
       Date :date, null: false
-      Integer :message_count, null: false
-      Integer :voice_time, null: false
-      Integer :text_xp_gained, null: false
-      Integer :voice_xp_gained, null: false
+      Integer :message_count, null: false, default: 0
+      Integer :voice_time, null: false, default: 0
+      Integer :xp_gained, null: false, default: 0
+      Integer :text_xp_gained, null: false, default: 0
+      Integer :voice_xp_gained, null: false, default: 0
     end
 
     alter_table(:user_statistics) do
