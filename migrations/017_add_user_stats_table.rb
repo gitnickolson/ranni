@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+Sequel.migration do
+  change do
+    create_table(:user_stats) do
+      primary_key :id
+      String :server_id, null: false
+      String :user_id, null: false
+      Date :date, null: false
+      Integer :message_count, null: false
+      Integer :voice_time, null: false
+      Integer :text_xp_gained, null: false
+      Integer :voice_xp_gained, null: false
+    end
+
+    alter_table(:user_stats) do
+      add_index %i[server_id user_id date], name: :unique_user_id_and_day_per_server, unique: true
+    end
+  end
+end
