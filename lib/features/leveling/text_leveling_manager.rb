@@ -28,9 +28,11 @@ module Features
       def update_user_level(user_id, message_length, server_service)
         levels_repository = Repositories::LevelsRepository.new(server_service:)
         previous_level = levels_repository.find_or_create_by_user_id(user_id:)
-        updated_level = levels_repository.update_xp(user_id:,
-                                                    experience_points: calculate_experience_points(previous_level,
-                                                                                                   message_length))
+
+        gained_xp = calculate_experience_points(previous_level, message_length)
+        updated_level = levels_repository.update_xp(user_id:, experience_points: gained_xp)
+
+        update_user_statistics(user_id, gained_xp, server_service)
 
         return unless updated_level.numeric > previous_level.numeric
 
@@ -66,6 +68,11 @@ module Features
         return rand(20...60) if message_length < 300
 
         rand(40...80)
+      end
+
+      def update_user_statistics(user_id, gained_xp, server_service)
+        statistics_repository = Repositories::UserStatisticsRepository.new(server_service:)
+        statistics_repository.update_gained_text_xp(added_text_xp: gained_xp, user_id:)
       end
     end
   end

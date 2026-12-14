@@ -447,6 +447,30 @@
           "list_entry_title": "Level {level}"
         }
       },
+      "stats": {
+        "leaderboard": {
+          "description": "Retrieve the user statistics leaderboard for this server",
+          "personal_rank": "Personal rank: {personal_rank}",
+          "message_count": "Messages",
+          "voice_time": "Voice time",
+          "xp_gained": "XP gained",
+          "text_xp_gained": "Text XP gained",
+          "voice_xp_gained": "Voice XP gained",
+          "all": "All stats",
+          "all_time": "All time",
+          "parameters": {
+            "stat": {
+              "description": "What to rank by. All shows every stat, sorted by messages."
+            },
+            "time_range": {
+              "description": "Which time period to count."
+            },
+            "window": {
+              "description": "For weekly/monthly/yearly: Relative = back from today, Fixed = since period start"
+            }
+          }
+        }
+      },
       "botinfo": {
         "description": "Retrieve information regarding the bot",
         "contributors": "Contributors",

@@ -447,6 +447,30 @@
           "list_entry_title": "Level {level}"
         }
       },
+      "stats": {
+        "leaderboard": {
+          "description": "Rufe das Statistik-Leaderboard für diesen Server ab",
+          "personal_rank": "Eigene Platzierung: {personal_rank}",
+          "message_count": "Nachrichten",
+          "voice_time": "Voice-Zeit",
+          "xp_gained": "Erhaltene XP",
+          "text_xp_gained": "Erhaltene Text-XP",
+          "voice_xp_gained": "Erhaltene Voice-XP",
+          "all": "Alle Statistiken",
+          "all_time": "Gesamtzeit",
+          "parameters": {
+            "stat": {
+              "description": "Wonach sortiert wird. \"All\" zeigt alle Werte, sortiert nach Nachrichten."
+            },
+            "time_range": {
+              "description": "Welcher Zeitraum gezählt wird."
+            },
+            "window": {
+              "description": "Bei Weekly/Monthly/Yearly: \"Relative\" = ab heute zurück, \"Fixed\" = seit Beginn des Zeitraums"
+            }
+          }
+        }
+      },
       "botinfo": {
         "description": "Rufe Informationen zum Bot ab",
         "contributors": "Mitwirkende",
