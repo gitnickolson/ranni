@@ -15,7 +15,7 @@ module Commands
             choices: { 'Daily' => 'daily', 'Weekly' => 'weekly', 'Monthly' => 'monthly',
                        'Yearly' => 'yearly', 'All time' => 'all_time' },
             description: 'Which time period to count.' },
-          { type: :string, name: :window, required: false,
+          { type: :string, name: :mode, required: false,
             choices: { 'Relative' => 'relative', 'Fixed' => 'fixed' },
             description: 'For weekly/monthly/yearly: Relative = back from today, Fixed = since period start' }
         ].freeze
@@ -79,7 +79,7 @@ module Commands
         end
 
         def fixed_date_range?
-          event.options['window'] == 'fixed'
+          event.options['mode'] == 'fixed'
         end
 
         def date_range_filter
