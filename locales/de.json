@@ -450,7 +450,6 @@
       "stats": {
         "leaderboard": {
           "description": "Rufe das Statistik-Leaderboard für diesen Server ab",
-          "heading": "{server_name} Leaderboard: {statistic}",
           "personal_rank": "Eigene Platzierung: {personal_rank}",
           "message_count": "Nachrichten",
           "voice_time": "Voice-Zeit",
@@ -461,13 +460,13 @@
           "all_time": "Gesamtzeit",
           "parameters": {
             "stat": {
-              "description": "💬 Nachrichten, 🎙️⏱️ Voice-Zeit, ✨ XP, 💬✨ Text-XP, 🎙️✨ Voice-XP, 📊 Alle"
+              "description": "Wonach sortiert wird. \"All\" zeigt alle Werte, sortiert nach Nachrichten."
             },
             "time_range": {
-              "description": "☀️ Tag, 📅 Woche, 🌙 Monat, 🎆 Jahr, ♾️ Gesamtzeit"
+              "description": "Welcher Zeitraum gezählt wird."
             },
             "window": {
-              "description": "🔄 Letzte 7/30/365 Tage, 📌 Aktuelle(r) Woche/Monat/Jahr"
+              "description": "Bei Weekly/Monthly/Yearly: \"Relative\" = ab heute zurück, \"Fixed\" = seit Beginn des Zeitraums"
             }
           }
         }

@@ -450,7 +450,6 @@
       "stats": {
         "leaderboard": {
           "description": "Retrieve the user statistics leaderboard for this server",
-          "heading": "{server_name} leaderboard: {statistic}",
           "personal_rank": "Personal rank: {personal_rank}",
           "message_count": "Messages",
           "voice_time": "Voice time",
@@ -461,13 +460,13 @@
           "all_time": "All time",
           "parameters": {
             "stat": {
-              "description": "💬 Messages, 🎙️⏱️ Voice time, ✨ Total XP, 💬✨ Text XP, 🎙️✨ Voice XP, 📊 All"
+              "description": "What to rank by. All shows every stat, sorted by messages."
             },
             "time_range": {
-              "description": "☀️ Day, 📅 Week, 🌙 Month, 🎆 Year, ♾️ All time"
+              "description": "Which time period to count."
             },
             "window": {
-              "description": "🔄 Last 7/30/365 days, 📌 Current week/month/year"
+              "description": "For weekly/monthly/yearly: Relative = back from today, Fixed = since period start"
             }
           }
         }

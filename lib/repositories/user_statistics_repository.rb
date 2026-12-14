@@ -17,10 +17,6 @@ module Repositories
       dataset.select(:user_id, *sums).group(:user_id).reverse(order_by).all
     end
 
-    def all_by_year(year:, user_id: nil)
-      all(user_id:, date: Date.new(year, 1, 1)..Date.new(year, 12, 31))
-    end
-
     def update_message_count(added_message_count:, user_id:)
       increment(user_id, { message_count: added_message_count })
     end
