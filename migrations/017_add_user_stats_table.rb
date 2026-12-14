@@ -2,7 +2,7 @@
 
 Sequel.migration do
   change do
-    create_table(:user_stats) do
+    create_table(:user_statistics) do
       primary_key :id
       String :server_id, null: false
       String :user_id, null: false
@@ -13,7 +13,7 @@ Sequel.migration do
       Integer :voice_xp_gained, null: false
     end
 
-    alter_table(:user_stats) do
+    alter_table(:user_statistics) do
       add_index %i[server_id user_id date], name: :unique_user_id_and_day_per_server, unique: true
     end
   end
