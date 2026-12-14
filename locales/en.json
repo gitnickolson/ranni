@@ -465,7 +465,7 @@
             "time_range": {
               "description": "Which time period to count."
             },
-            "window": {
+            "mode": {
               "description": "For weekly/monthly/yearly: Relative = back from today, Fixed = since period start"
             }
           }
