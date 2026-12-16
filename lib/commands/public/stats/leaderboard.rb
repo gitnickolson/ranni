@@ -40,7 +40,11 @@ module Commands
 
         def fields
           filtered_statistics.map.with_index(1) do |statistic, rank|
-            name = server_service.display_name(user_id: statistic.user_id.to_i, full: true)
+            member = server_service.member_from(identifier: statistic.user_id)
+
+            next if member.nil?
+
+            name = server_service.display_name(user_id: member.user_id.to_i, full: true)
             field.new(name: "#{rank}. #{name}", value: formatted_statistic(statistic))
           end
         end

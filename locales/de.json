@@ -465,7 +465,7 @@
             "time_range": {
               "description": "Welcher Zeitraum gezählt wird."
             },
-            "window": {
+            "mode": {
               "description": "Bei Weekly/Monthly/Yearly: \"Relative\" = ab heute zurück, \"Fixed\" = seit Beginn des Zeitraums"
             }
           }
