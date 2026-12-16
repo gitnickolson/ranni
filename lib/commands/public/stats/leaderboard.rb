@@ -44,7 +44,7 @@ module Commands
 
             next if member.nil?
 
-            name = server_service.display_name(user_id: member.user_id.to_i, full: true)
+            name = server_service.display_name(user_id: member.id, full: true)
             field.new(name: "#{rank}. #{name}", value: formatted_statistic(statistic))
           end
         end
