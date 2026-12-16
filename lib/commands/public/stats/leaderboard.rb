@@ -46,7 +46,7 @@ module Commands
 
             name = server_service.display_name(user_id: member.id, full: true)
             field.new(name: "#{rank}. #{name}", value: formatted_statistic(statistic))
-          end
+          end.compact
         end
 
         def formatted_statistic(statistic)
