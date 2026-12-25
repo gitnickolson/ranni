@@ -8,7 +8,7 @@ module Repositories
       @server_service = server_service
     end
 
-    def totals(date: nil, order_by: :message_count)
+    def totals(date: nil, order_by: :xp_gained)
       columns = %i[message_count voice_time xp_gained text_xp_gained voice_xp_gained]
       sums = columns.map { |column| Sequel.function(:sum, column).as(column) }
 
