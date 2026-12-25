@@ -460,7 +460,7 @@
           "all_time": "All time",
           "parameters": {
             "stat": {
-              "description": "What to rank by. All shows every stat, sorted by messages."
+              "description": "What to rank by. All shows every stat, sorted by xp gained."
             },
             "time_range": {
               "description": "Which time period to count."

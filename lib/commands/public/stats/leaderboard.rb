@@ -10,7 +10,7 @@ module Commands
           { type: :string, name: :stat, required: false,
             choices: { 'Messages' => 'message_count', 'Voice time' => 'voice_time', 'Total XP' => 'xp_gained',
                        'Text XP' => 'text_xp_gained', 'Voice XP' => 'voice_xp_gained', 'All' => 'all' },
-            description: 'What to rank by. All shows every stat, sorted by messages.' },
+            description: 'What to rank by. All shows every stat, sorted by xp gained.' },
           { type: :string, name: :time_range, required: false,
             choices: { 'Daily' => 'daily', 'Weekly' => 'weekly', 'Monthly' => 'monthly',
                        'Yearly' => 'yearly', 'All time' => 'all_time' },
@@ -70,7 +70,7 @@ module Commands
         end
 
         def filtered_statistics
-          order_by = filter_stat == :all ? :message_count : filter_stat
+          order_by = filter_stat == :all ? :xp_gained : filter_stat
           @filtered_statistics ||= statistics_repository.totals(date: date_range_filter, order_by:)
         end
 

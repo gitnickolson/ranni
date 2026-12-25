@@ -460,7 +460,7 @@
           "all_time": "Gesamtzeit",
           "parameters": {
             "stat": {
-              "description": "Wonach sortiert wird. \"All\" zeigt alle Werte, sortiert nach Nachrichten."
+              "description": "Wonach sortiert wird. \"All\" zeigt alle Werte, sortiert nach erhaltenen XP."
             },
             "time_range": {
               "description": "Welcher Zeitraum gezählt wird."
