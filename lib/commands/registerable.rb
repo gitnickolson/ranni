@@ -2,7 +2,10 @@
 
 module Commands
   module Registerable
-    DISCORD_LOCALES = %w[en-US en-GB de].freeze
+    DISCORD_LOCALES = %w[
+      id da de en-GB en-US es-ES es-419 fr hr it lt hu nl no pl pt-BR
+      ro fi sv-SE vi tr cs el bg ru uk hi th zh-CN ja zh-TW ko
+    ].freeze
     SUPPORTED_LOCALES = %w[en de].freeze
     SUPPORTED_ENGLISH_LOCALE = 'en'
 
