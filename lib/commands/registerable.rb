@@ -3,49 +3,53 @@
 module Commands
   module Registerable
     DISCORD_LOCALES = %w[en-US en-GB de].freeze
-    ENGLISH_LOCALES = %w[en-US en-GB].freeze
+    SUPPORTED_LOCALES = %w[en de].freeze
     SUPPORTED_ENGLISH_LOCALE = 'en'
 
     def register(bot:)
-      bot.register_application_command(self::NAME, self::DESCRIPTION,
-                                       description_localizations: command_localizations) do |command|
+      description_localizations = command_description_localizations
+      bot.register_application_command(self::NAME, description_localizations[:'en-US'] || self::DESCRIPTION,
+                                       description_localizations:) do |command|
         register_parameters(command)
       end
     end
 
     def register_parameters(command)
       self::PARAMETERS.each do |parameter|
-        command.send(parameter[:type], parameter[:name], parameter[:description], **parameter_options(parameter))
+        options = parameter_options(parameter)
+        command.send(parameter[:type], parameter[:name],
+                     options.dig(:description_localizations, :'en-US') || parameter[:description],
+                     **options)
       end
     end
 
     def parameter_options(parameter)
       options = {
         required: parameter[:required],
-        description_localizations: parameter_localizations(parameter)
+        description_localizations: parameter_description_localizations(parameter)
       }
       options[:choices] = parameter[:choices] if parameter[:type] == :string
       options
     end
 
-    def command_localizations
+    def command_description_localizations
       DISCORD_LOCALES.to_h do |locale|
         [locale,
          Translations::KeyTranslator.translate_command_description(
            command_path: translation_path,
-           locale: ENGLISH_LOCALES.include?(locale) ? SUPPORTED_ENGLISH_LOCALE : locale,
+           locale: SUPPORTED_LOCALES.include?(locale) ? locale : SUPPORTED_ENGLISH_LOCALE,
            fallback_description: self::DESCRIPTION
          )]
       end
     end
 
-    def parameter_localizations(parameter)
+    def parameter_description_localizations(parameter)
       DISCORD_LOCALES.to_h do |locale|
         [locale,
          Translations::KeyTranslator.translate_parameter_description(
            command_path: translation_path,
            parameter_name: parameter[:name],
-           locale: ENGLISH_LOCALES.include?(locale) ? SUPPORTED_ENGLISH_LOCALE : locale,
+           locale: SUPPORTED_LOCALES.include?(locale) ? locale : SUPPORTED_ENGLISH_LOCALE,
            fallback_description: parameter[:description]
          )]
       end
