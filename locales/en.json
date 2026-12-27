@@ -431,6 +431,17 @@
           "heading": "Birthdays on **{server_name}**"
         }
       },
+      "bonk": {
+        "description": "Bonk another User",
+        "default_response": "{bonk_transmitter_mention} bonked {bonk_receiver_mention} **{bonk_amount}** times!",
+        "reflect_response": "{bonk_receiver_mention} reflected **{bonk_amount}** bonks.",
+        "self_response": "{bonk_transmitter_mention} tried to bonk themselves!",
+        "parameters": {
+          "user": {
+            "description": "Choose a user"
+          }
+        }
+      },
       "conditional_roles": {
         "list": {
           "description": "Retrieve a list of all conditional roles",

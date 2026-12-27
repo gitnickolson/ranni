@@ -431,6 +431,17 @@
           "heading": "Geburtstage auf **{server_name}**"
         }
       },
+      "bonk": {
+        "description": "Verteile Bonks an einen anderen User",
+        "default_response": "{bonk_transmitter_mention} hat **{bonk_amount}** Bonks an {bonk_receiver_mention} verteilt!",
+        "reflect_response": "{bonk_receiver_mention} hat **{bonk_amount}** zurückreflektiert.",
+        "self_response": "{bonk_transmitter_mention} hat versucht sich selbst zu bonken!",
+        "parameters": {
+          "user": {
+            "description": "Wähle einen Nutzer"
+          }
+        }
+      },
       "conditional_roles": {
         "list": {
           "description": "Rufe eine Liste aller bedingten Rollen ab",
