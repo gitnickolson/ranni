@@ -10,6 +10,8 @@ module Translations
         translations = translations_for(locale:)
         translations.dig(:commands, *command_path, :description) || fallback_description
       rescue StandardError
+        logger.error(message: 'Translation error occured on command register for command key:' /
+          "#{command_path.join('.')} (#{locale})")
         fallback_description
       end
 
@@ -18,6 +20,8 @@ module Translations
         translations.dig(:commands, *command_path, :parameters, parameter_name.to_sym,
                          :description) || fallback_description
       rescue StandardError
+        logger.error(message: 'Translation error occured on command parameter register for command parameter key: ' /
+          "#{command_path.join('.') + ".parameters.#{parameter_name}"} (#{locale})")
         fallback_description
       end
 
