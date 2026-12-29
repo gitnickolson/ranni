@@ -6,7 +6,7 @@ Sequel.migration do
       primary_key :id
       String :server_id, null: false
       String :user_id, null: false
-      Date :date, null: false
+      Date :date, null: false, default: Sequel::CURRENT_TIMESTAMP
       Integer :message_count, null: false, default: 0
       Integer :voice_time, null: false, default: 0
       Integer :xp_gained, null: false, default: 0
