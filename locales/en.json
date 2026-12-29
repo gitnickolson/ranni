@@ -383,6 +383,18 @@
         "custom_voice_channels_status": "Custom voice channels",
         "custom_voice_channel_category": "Custom voice channel category"
       },
+      "purge": {
+        "description": "Delete a specified amount of messages in the current channel",
+        "response": "Deleted **{amount}** messages.",
+        "parameters": {
+          "amount": {
+            "description": "Enter the amount of messages to be deleted"
+          },
+          "user": {
+            "description": "Choose a user to limit deletions to"
+          }
+        }
+      },
       "synchronize_ranks": {
         "description": "Synchronize the ranks of all users on the server with their current level",
         "synchronizing": "Synchronizing ranks...",

@@ -10,8 +10,8 @@ module Translations
         translations = translations_for(locale:)
         translations.dig(:commands, *command_path, :description) || fallback_description
       rescue StandardError
-        logger.error(message: 'Translation error occured on command register for command key:' /
-          "#{command_path.join('.')} (#{locale})")
+        Utility::Logger.instance.error(message: 'Translation error occured on command register for command key: ' \
+                                                "#{command_path.join('.')} (#{locale})")
         fallback_description
       end
 
@@ -20,7 +20,8 @@ module Translations
         translations.dig(:commands, *command_path, :parameters, parameter_name.to_sym,
                          :description) || fallback_description
       rescue StandardError
-        logger.error(message: 'Translation error occured on command parameter register for command parameter key: ' /
+        Utility::Logger.instance.error(message:
+          'Translation error occured on command parameter register for command parameter key: ' \
           "#{command_path.join('.') + ".parameters.#{parameter_name}"} (#{locale})")
         fallback_description
       end
@@ -43,7 +44,7 @@ module Translations
       value = translations.dig(*fields)
       interpolate(value, parameters) || key
     rescue StandardError
-      logger.error(message: "Translation error occured for key: #{key}")
+      Utility::Logger.instance.error(message: "Translation error occured for key: #{key}")
       key
     end
 
@@ -62,10 +63,6 @@ module Translations
 
     def translations
       self.class.translations_for(locale: server_service.locale)
-    end
-
-    def logger
-      @logger ||= Utility::Logger.instance
     end
   end
 end

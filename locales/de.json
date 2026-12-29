@@ -383,6 +383,18 @@
         "custom_voice_channels_status": "Individuelle Sprachkanäle",
         "custom_voice_channel_category": "Kategorie für individuelle Sprachkanäle"
       },
+      "purge": {
+        "description": "Lösche eine angegebene Anzahl an Nachrichten im aktuellen Kanal",
+        "response": "**{amount}** Nachrichten wurden gelöscht.",
+        "parameters": {
+          "amount": {
+            "description": "Gib die Anzahl an Nachrichten an, die gelöscht werden sollen"
+          },
+          "user": {
+            "description": "Wähle einen Nutzer auf den Löschungen begrenzt werden sollen"
+          }
+        }
+      },
       "synchronize_ranks": {
         "description": "Synchronisiere die Ränge aller Nutzer auf dem Server mit ihrem Level",
         "synchronizing": "Ränge werden synchronisiert...",
