@@ -7,7 +7,7 @@ module Commands
 
     def self.register(discordrb_parent_command:)
       discordrb_parent_command.subcommand(self::NAME, self::DESCRIPTION,
-                                          description_localizations: command_localizations) do |command|
+                                          description_localizations: command_description_localizations) do |command|
         register_parameters(command)
       end
     end

@@ -312,6 +312,47 @@
           }
         }
       },
+      "warning": {
+        "description": "Options regarding warnings",
+        "add": {
+          "description": "Create a new warning",
+          "reason_too_long": "The specified reason is too long. Keep it at a maximum of {max_length} characters",
+          "response": "Warning successfully created.",
+          "parameters": {
+            "user": {
+              "description": "Choose a user to add a warning for"
+            },
+            "reason": {
+              "description": "Specify a reason"
+            },
+            "include_all": {
+              "description": "Should users that are not on the server anymore be included (represented by ID instead of display name)?"
+            }
+          }
+        },
+        "remove": {
+          "description": "Delete a warning by ID",
+          "no_matching_warning": "There is no warning associated with this ID.",
+          "success_response": "Warning successfully deleted.",
+          "parameters": {
+            "id": {
+              "description": "Specify the ID of the warning you want to delete"
+            }
+          }
+        },
+        "list": {
+          "description": "Retrieve a list of warnings",
+          "list_title": "Warnings on {server_name}",
+          "list_length": "{warnings_count} Warnings",
+          "list_entry_title": "Warning for {target_user} ({date})",
+          "issued_by": "Issued by {moderator_user}",
+          "parameters": {
+            "user": {
+              "description": "Choose a user to filter by"
+            }
+          }
+        }
+      },
       "welcome_messages_channel": {
         "description": "Options for the welcome messages channel",
         "set": {
@@ -492,6 +533,15 @@
               "description": "For weekly/monthly/yearly: Relative = back from today, Fixed = since period start"
             }
           }
+        }
+      },
+      "warning": {
+        "show": {
+          "description": "Retrieve a list of your warnings",
+          "list_title": "Your warnings",
+          "list_length": "{warnings_count} Warnings",
+          "list_entry_title": "Warning for {target_user} ({date})",
+          "issued_by": "Issued by {moderator_user}"
         }
       },
       "botinfo": {
