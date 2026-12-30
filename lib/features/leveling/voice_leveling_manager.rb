@@ -112,7 +112,7 @@ module Features
       def update_user_statistics(user_id, gained_xp, server_service)
         statistics_repository = Repositories::UserStatisticsRepository.new(server_service:)
         statistics_repository.update_gained_voice_xp(added_voice_xp: gained_xp, user_id:)
-        statistics_repository.update_voice_time(added_voice_time: FIFTEEN_MINUTES, user_id:)
+        statistics_repository.update_voice_time(added_voice_time: ONE_MINUTE, user_id:)
       end
 
       def logger
