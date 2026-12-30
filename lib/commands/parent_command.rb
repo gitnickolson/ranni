@@ -8,7 +8,7 @@ module Commands
 
     def self.register(bot:)
       bot.register_application_command(self::NAME, self::DESCRIPTION,
-                                       description_localizations: command_localizations) do |command|
+                                       description_localizations: command_description_localizations) do |command|
         self::SUBCOMMANDS.each { it.register(discordrb_parent_command: command) }
       end
     end

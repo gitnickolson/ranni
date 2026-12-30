@@ -7,7 +7,7 @@ Sequel.migration do
       String :server_id, null: false
       String :user_id, null: false
       String :moderator_id, null: false
-      String :reason, null: false
+      String :reason, null: false, size: 200
       Date :date, null: false, default: Sequel::CURRENT_TIMESTAMP
 
       index %i[server_id user_id]

@@ -9,7 +9,13 @@ module Repositories
     end
 
     def all(user_id: nil)
-      ENTITY.where(server_id:, user_id: user_id&.to_s).all
+      return ENTITY.where(server_id:).all if user_id.nil?
+
+      ENTITY.where(server_id:, user_id: user_id.to_s).all
+    end
+
+    def find_by_id(id:)
+      ENTITY.where(server_id:, id: id.to_i).first
     end
 
     def create(user_id:, moderator_id:, reason:)

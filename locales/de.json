@@ -312,6 +312,47 @@
           }
         }
       },
+      "warning": {
+        "description": "Optionen bezüglich Verwarnungen",
+        "add": {
+          "description": "Erstelle eine neue Verwarnung",
+          "reason_too_long": "Der angegebene Grund ist zu lang. Beschränke es auf ein Maximum von {max_length} zeichen.",
+          "response": "Verwarnung erfolgreich erstellt.",
+          "parameters": {
+            "user": {
+              "description": "Wähle einen Nutzer für den die Verwarnung erstellt werden soll"
+            },
+            "reason": {
+              "description": "Gib einen Grund an"
+            },
+            "include_all": {
+              "description": "Sollten Nutzer, die nicht mehr auf dem Server sind, angezeigt werden (repräsentiert anhand der ID anstelle ihres Anzeigenamens)?"
+            }
+          }
+        },
+        "remove": {
+          "description": "Lösche eine Verwarnung anhand ihrer ID",
+          "no_matching_warning": "Es gibt keine Verwarnung die zu dieser ID gehört.",
+          "success_response": "Verwarnung erfolgreich gelöscht.",
+          "parameters": {
+            "id": {
+              "description": "Gib die ID der Verwarnung an, die du löschen möchtest"
+            }
+          }
+        },
+        "list": {
+          "description": "Rufe eine Liste aller Verwarnungen ab",
+          "list_title": "Verwarnungen auf {server_name}",
+          "list_length": "{warnings_count} Verwarnungen",
+          "list_entry_title": "Verwarnung für {target_user} ({date})",
+          "issued_by": "Erteilt von {moderator_user}",
+          "parameters": {
+            "user": {
+              "description": "Wähle einen Nutzer nach dem gefiltert werden soll"
+            }
+          }
+        }
+      },
       "welcome_messages_channel": {
         "description": "Optionen zum Willkommensnachrichten-Kanal",
         "set": {
@@ -492,6 +533,15 @@
               "description": "Bei Weekly/Monthly/Yearly: \"Relative\" = ab heute zurück, \"Fixed\" = seit Beginn des Zeitraums"
             }
           }
+        }
+      },
+      "warning": {
+        "show": {
+          "description": "Rufe eine Liste deiner Verwarnungen ab",
+          "list_title": "Deine Verwarnungen",
+          "list_length": "{warnings_count} Verwarnungen",
+          "list_entry_title": "Verwarnung an {target_user} ({date})",
+          "issued_by": "Erteilt von {moderator_user}"
         }
       },
       "botinfo": {
