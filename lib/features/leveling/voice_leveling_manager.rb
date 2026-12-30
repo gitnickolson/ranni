@@ -3,7 +3,7 @@
 module Features
   module Leveling
     class VoiceLevelingManager
-      FIFTEEN_MINUTES = 900
+      ONE_MINUTE = 60
       MIN_LEVELING_USERS = 2
 
       def initialize(bot:)
@@ -27,7 +27,7 @@ module Features
       def start_xp_loop
         Thread.new do
           loop do
-            sleep FIFTEEN_MINUTES
+            sleep ONE_MINUTE
             next unless voice_states.any? { |_, user_ids| user_ids.any? }
 
             voice_states_mutex.synchronize { add_xp_to_users }
@@ -106,7 +106,7 @@ module Features
       end
 
       def random_xp_amount
-        rand(5...100)
+        rand(1..6)
       end
 
       def update_user_statistics(user_id, gained_xp, server_service)
